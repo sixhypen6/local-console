@@ -1,0 +1,17 @@
+{
+  "id": "local-console",
+  "name": "LOCAL RUN CONSOLE",
+  "author": "runegunmodloader · v7.0 console port",
+  "description": "Allowlisted local run console: inspect and edit runs, loadouts, floors, and meta progression without evaluating JavaScript.",
+  "version": 1,
+  "repo": "https://github.com/sixhypen6/local-console",
+  "glyph": ">_",
+  "color": "#c9b8ff",
+  "tags": [
+    "utilities",
+    "console",
+    "quality-of-life"
+  ],
+  "coopOptional": true,
+  "gameplay": false
+}
