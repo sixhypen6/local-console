@@ -766,10 +766,10 @@
         #runegunConsole{position:fixed;inset:8% 5%;z-index:120;display:none;flex-direction:column;max-width:920px;max-height:84vh;margin:auto;padding:12px;background:rgba(8,7,17,.97);border:1px solid ${COLOR};box-shadow:0 0 32px rgba(157,107,255,.28);color:#e8e2d0;font:12px "Courier New",monospace;letter-spacing:.04em;pointer-events:auto;user-select:text;-webkit-user-select:text;box-sizing:border-box;padding-bottom:max(12px,env(safe-area-inset-bottom));touch-action:manipulation}
         #runegunConsole.on{display:flex}#runegunConsole .rg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #2c2a45;color:${COLOR}}
         #runegunConsole .rg-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#runegunConsole button{padding:5px 9px;border:1px solid #45415f;background:#171426;color:#e8e2d0;font:10px "Courier New",monospace;letter-spacing:.1em;cursor:pointer}
-        #runegunConsole .rg-output{flex:1;min-height:120px;overflow:auto;padding:8px 2px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c8c4d6;line-height:1.5}
-        #runegunConsole .rg-input{display:flex;gap:8px;align-items:center;border-top:1px solid #2c2a45;padding-top:8px;color:#7dff5e}#runegunConsole input{flex:1;min-width:0;padding:8px;background:#100e1b;border:1px solid #45415f;color:#e8e2d0;font:12px "Courier New",monospace;user-select:text;-webkit-user-select:text}
+        #runegunConsole .rg-output{flex:1;min-height:0;overflow:auto;padding:8px 2px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c8c4d6;line-height:1.5}
+        #runegunConsole .rg-input{display:flex;flex:0 0 auto;gap:8px;align-items:center;border-top:1px solid #2c2a45;padding-top:8px;color:#7dff5e}#runegunConsole input{flex:1;min-width:0;padding:8px;background:#100e1b;border:1px solid #45415f;color:#e8e2d0;font:12px "Courier New",monospace;user-select:text;-webkit-user-select:text}
         #runegunConsole .rg-help{padding-top:6px;color:#8a86a0;font-size:9px}#runegunConsoleToggle{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:119;padding:7px 10px;background:rgba(8,7,17,.92);border:1px solid ${COLOR};color:${COLOR};font:10px "Courier New",monospace;letter-spacing:.12em;cursor:pointer}
-        @media(max-width:600px){#runegunConsole{inset:max(12px,env(safe-area-inset-top)) 10px max(56px,env(safe-area-inset-bottom));max-height:none}#runegunConsole .rg-head{align-items:flex-start;flex-direction:column}}
+        @media(max-width:600px){#runegunConsole{inset:auto 10px auto;top:calc(var(--rg-console-vv-top,0px) + max(8px,env(safe-area-inset-top)));height:calc(var(--rg-console-vv-height,100dvh) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none;padding:8px}#runegunConsole .rg-head{align-items:center;flex-direction:row;padding-bottom:6px}#runegunConsole .rg-actions{gap:4px}#runegunConsole button{padding:7px 8px}#runegunConsole .rg-input{padding-top:6px}#runegunConsole input{font-size:16px}#runegunConsole .rg-help{display:none}}
       `;
       document.head.appendChild(style);
       const box = document.createElement("section");
@@ -786,6 +786,17 @@
       state.box = box;
       state.input = box.querySelector("input");
       state.output = box.querySelector(".rg-output");
+      const syncVisualViewport = () => {
+        const viewport = window.visualViewport;
+        box.style.setProperty("--rg-console-vv-height", (viewport ? viewport.height : window.innerHeight) + "px");
+        box.style.setProperty("--rg-console-vv-top", (viewport ? viewport.offsetTop : 0) + "px");
+      };
+      syncVisualViewport();
+      window.addEventListener("resize", syncVisualViewport);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncVisualViewport);
+        window.visualViewport.addEventListener("scroll", syncVisualViewport);
+      }
       box.querySelector('[data-action="close"]').addEventListener("click", () => toggle(false));
       box.querySelector('[data-action="clear"]').addEventListener("click", () => { state.lines = []; render(); });
       button.addEventListener("click", () => toggle());
